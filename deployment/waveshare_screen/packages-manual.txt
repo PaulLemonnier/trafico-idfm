@@ -5,3 +5,4 @@ fbset
 python3-numpy
 libopenblas0 # HACK resolve numpy error
 wkhtmltopdf
+imagemagick

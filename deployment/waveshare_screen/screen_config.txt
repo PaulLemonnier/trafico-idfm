@@ -24,6 +24,11 @@ sudo sh -c 'echo 0 > /sys/class/graphics/fb1/blank'
 # Affichage d'une image (auto dimensionné)
 sudo fbi -T 1 -d /dev/fb1 -a -noverbose image.png
 
+# Rotation d'une image
+# utilisation du package imagemagick
+convert image.png -rotate 180 image_rot.png
+sudo fbi -T 1 -d /dev/fb1 -a -noverbose image_rot.png
+
 # Effacer le framebuffer (clean l'écran)
 sudo dd if=/dev/zero of=/dev/fb1
 

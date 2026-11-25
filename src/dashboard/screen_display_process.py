@@ -69,13 +69,12 @@ def render_and_display() -> None:
         check=True,
     )
 
+    # INFO: Rotate the generated image
+    subprocess.run(["convert", str(IMAGE_PATH), "-rotate", "180", str(IMAGE_PATH)], check=False)
+
+    # INFO: Kill display and load new image
     subprocess.run(["sudo", "pkill", "fbi"], check=False)
-    subprocess.run(
-        ["sudo", "fbi", "-T", "1", "-d", "/dev/fb1", "-a", "-noverbose", 
-         str(IMAGE_PATH)
-        ],
-        check=True,
-    )
+    subprocess.run(["sudo", "fbi", "-T", "1", "-d", "/dev/fb1", "-a", "-noverbose", str(IMAGE_PATH)],check=True    )
 
 
 def main() -> None:

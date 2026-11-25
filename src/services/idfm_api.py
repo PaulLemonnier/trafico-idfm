@@ -22,3 +22,5 @@ def request_api_info(params: dict[str,str]) -> dict:
     #     f.write(json.dumps(response.json(), indent=2, ensure_ascii=False))
 
     return response.json()
+
+# https://prim.iledefrance-mobilites.fr/marketplace/v2/navitia/line_reports/lines/line%3AIDFM%3AC01742/line_reports?count=100
