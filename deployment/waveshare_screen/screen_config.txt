@@ -35,6 +35,9 @@ sudo dd if=/dev/zero of=/dev/fb1
 # Activation rétro éclairage
 sudo pinctrl set 18 op dh
 
+# Vérificationde la tension (attendu : throttled=0x0)
+vcgencmd get_throttled
+
 # Vérification version système
 uname -a
 
@@ -62,6 +65,22 @@ mode "480x320"
     timings 0 0 0 0 0 0 0
     rgba 5/11,6/5,5/0,0/0
 endmode
+
+___Tactile___
+
+# Vérification du tactile (adressage 0x38)
+cat /proc/bus/input/devices
+
+# Activation 
+sudo raspi-config nonint do_i2c 0
+sudo apt-get update && sudo apt-get install -y i2c-tools i2cdetect -y 1
+
+# Ajouter des configs dans /boot/firmware/config.txt
+sudo nano /boot/firmware/config.txt
+"""
+dtparam=i2c_arm=on
+"""
+
 
 ___Connectivité broche et cables___
 
