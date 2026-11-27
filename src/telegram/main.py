@@ -3,6 +3,7 @@ import logging
 from aiogram import Bot
 
 from src.telegram.dispatcher import dp
+from src.telegram.schedule import setup_scheduler
 from src.config import settings
 
 
@@ -12,6 +13,11 @@ async def launch_telegram_bot():
 
     me = await bot.get_me()
     logging.info("Bot connecté : @%s", me.username)
+
+    # INFO: Start scheduler tasks
+    setup_scheduler(bot=bot, hour=7, minute=10)
+    setup_scheduler(bot=bot, hour=7, minute=30)
+    setup_scheduler(bot=bot, hour=8, minute=10)
 
     await bot.delete_webhook(drop_pending_updates=False)
     logging.info("En attente des commandes Telegram...")
