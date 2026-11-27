@@ -8,9 +8,7 @@ Requires=activate-lcd.service api.service
 User=paul
 
 WorkingDirectory=/home/paul/trafico-idfm
-Environment=SDL_VIDEODRIVER=fbcon
 Environment=SDL_FBDEV=/dev/fb1
-Environment=PYTHONUNBUFFERED=1
 
 ExecStart=/home/paul/trafico-idfm/.venv/bin/python -m src.dashboard.pygame_dashboard
 
