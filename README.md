@@ -1,9 +1,10 @@
-# 🚆 Prochains départs
+# 🚆 Trafico
 
-Projet Python permettant de récupérer les prochains départs de trains à la gare de Maisons-Laffitte, à partir des données d’Île-de-France Mobilités.
+Projet Python permettant de récupérer les prochains départs de trains sur certains trajets, à partir des données d’Île-de-France Mobilités.
 
 ## Sources de données
-- **Prim IDFM** (Prochains passages - requête unitaire): [API PRIM IDFM — Requête unitaire](https://prim.iledefrance-mobilites.fr/fr/apis/idfm-ivtr-requete_unitaire)
+- **Requête unitaire** (Prochains passages - requête unitaire): [API PRIM IDFM — Requête unitaire](https://prim.iledefrance-mobilites.fr/fr/apis/idfm-ivtr-requete_unitaire)
+- **Info Trafic** (Messages affichés sur les écrans): [API PRIM IDFM — General message](https://prim.iledefrance-mobilites.fr/fr/apis/idfm-ivtr-info_trafic) 
 - **Référentiels Lignes et Arrêts** : [Île-de-France Mobilités — Arrêts et lignes](https://data.iledefrance-mobilites.fr/explore/dataset/arrets-lignes/information/?disjunctive.route_long_name&disjunctive.id)
 
 
