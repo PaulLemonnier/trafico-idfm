@@ -23,4 +23,8 @@ def request_api_info(params: dict[str,str]) -> dict:
 
     return response.json()
 
-# https://prim.iledefrance-mobilites.fr/marketplace/v2/navitia/line_reports/lines/line%3AIDFM%3AC01742/line_reports?count=100
+def request_api_trafic_message(params: dict[str,str]) -> dict:
+    """Request the IDFM API with the selected lines for trafic message"""
+    headers = {"Accept": "application/json", "apikey": API_KEY}
+    response = requests.get(HOST + "marketplace/general-message", params=params, headers=headers, timeout=20)
+    return response.json()
