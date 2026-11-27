@@ -7,7 +7,7 @@ Navigate to the deployment folder.
 
 ```bash
 sudo cp raspberrypi/api.service raspberrypi/telegram.service /etc/systemd/system/
-sudo cp waveshare_screen/activate-lcd.service waveshare_screen/screen.service /etc/systemd/system/
+sudo cp waveshare_screen/activate-lcd.service waveshare_screen/pygame_screen.service waveshare_screen/image_screen.service /etc/systemd/system/
 ```
 
 1) Install requirements
@@ -20,7 +20,8 @@ sudo systemctl daemon-reload
 sudo systemctl enable api
 sudo systemctl enable telegram
 sudo systemctl enable activate-lcd
-sudo systemctl enable screen
+# sudo systemctl enable image_screen
+sudo systemctl enable pygame_screen
 ```
 
 3) Service starting
@@ -28,7 +29,8 @@ sudo systemctl enable screen
 sudo systemctl start api
 sudo systemctl start telegram
 sudo systemctl start activate-lcd
-sudo systemctl start screen
+# sudo systemctl start image_screen
+sudo systemctl start pygame_screen
 ```
 
 4) Check status
@@ -36,7 +38,8 @@ sudo systemctl start screen
 systemctl status api
 systemctl status telegram
 systemctl status start activate-lcd
-systemctl status start screen
+# systemctl status start image_screen
+systemctl status start pygame_screen
 ```
 
 4) Check logs
@@ -44,7 +47,8 @@ systemctl status start screen
 journalctl -u api -f
 journalctl -u telegram -f
 journalctl -u activate-lcd -f
-journalctl -u screen -f
+journalctl -u image_screen -f
+journalctl -u pygame_screen -f
 ```
 
 5) Allows sudo for certain commands

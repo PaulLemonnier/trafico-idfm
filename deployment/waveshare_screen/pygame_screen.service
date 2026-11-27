@@ -1,0 +1,23 @@
+[Unit]
+Description=Launch pygame compute process
+After=network-online.target activate-lcd.service api.service
+Wants=network-online.target
+Requires=activate-lcd.service api.service
+
+[Service]
+User=paul
+
+WorkingDirectory=/home/paul/trafico-idfm
+Environment=SDL_VIDEODRIVER=fbcon
+Environment=SDL_FBDEV=/dev/fb1
+Environment=PYTHONUNBUFFERED=1
+
+ExecStart=/home/paul/trafico-idfm/.venv/bin/python -m src.dashboard.pygame_dashboard
+
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
