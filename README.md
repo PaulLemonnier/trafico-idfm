@@ -24,6 +24,7 @@ trafico-idfm/
 │   │   └── ref.json           # Référentiel des lignes, gares et trajets
 │   ├── dashboard/
 │   │   ├── dashboard.html     # Modèle HTML de l'affichage
+│   │   ├── pygame_dashboard.py # Rendu du tableau des départs en Pygame
 │   │   └── screen_display_process.py # Génération et affichage sur l'écran Waveshare
 │   ├── data/
 │   │   └── output_payload.json # Exemple de données générées

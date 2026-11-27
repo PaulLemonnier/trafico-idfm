@@ -20,12 +20,14 @@ def infos_meteo(zone: str="Maisons-Laffitte") -> dict:
     # INFO: recover and format informations of rain and temperature
     current_rain = bool(data["current"]["precipitation"])
     current_temperature = data["current"]["temperature_2m"]
-    print(data["hourly"]["time"][-16])
-    tomorrow_rain = bool(data["hourly"]["precipitation"][-16])
+
+    tomorrow_precipitation = data["hourly"]["precipitation"][24:48]
+    tomorrow_rain = any(amount > 0 for amount in tomorrow_precipitation)
 
     # INFO: compute min max temperature during day
-    tomorrow_temperature = data["hourly"]["temperature_2m"][-17:-4]
+    tomorrow_temperature = data["hourly"]["temperature_2m"][24:48]
     min_max_tomorrow_temperature = (min(tomorrow_temperature), max(tomorrow_temperature))
 
     return {"zone": zone, "current_rain": current_rain, "current_temperature": str(current_temperature),
-            "tomorrow_rain": tomorrow_rain, "tomorrow_temperature": str(min_max_tomorrow_temperature)}
+            "tomorrow_rain": tomorrow_rain,
+            "tomorrow_temperature": f"{min_max_tomorrow_temperature[0]:.1f}° / {min_max_tomorrow_temperature[1]:.1f}°"}

@@ -15,4 +15,5 @@ dependencies = [
     "pydantic-settings==2.16.1",
     "APScheduler==3.11.3",
     "smbus2==0.6.1",
+    "pygame==2.6.1",
 ]
