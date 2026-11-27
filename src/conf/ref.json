@@ -33,6 +33,12 @@
         "Cergy le Haut": "Cergy",
         "École Vétérinaire de Maisons-Alfort": "École Vétérinaire",
         "Créteil-Pointe du Lac": "Créteil"
+    },
+
+    "gps": {
+        "Maisons-Laffitte": [48.947609702742994, 2.1472099895666394],
+        "La Défense": [48.89255230861248, 2.236545961256306],
+        "Maisons-Alfort": [48.814713711747686, 2.422846172045665]
     }
 
 }
