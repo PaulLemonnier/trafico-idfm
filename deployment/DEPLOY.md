@@ -33,7 +33,16 @@ sudo systemctl start activate-lcd
 sudo systemctl start pygame_screen
 ```
 
-4) Check status
+4) Service stopping
+```bash
+sudo systemctl stop api
+sudo systemctl stop telegram
+sudo systemctl stop activate-lcd
+# sudo systemctl stop image_screen
+sudo systemctl stop pygame_screen
+```
+
+5) Check status
 ```bash
 systemctl status api
 systemctl status telegram
@@ -41,8 +50,7 @@ systemctl status start activate-lcd
 # systemctl status start image_screen
 systemctl status start pygame_screen
 ```
-
-4) Check logs
+6) Check logs
 ```bash
 journalctl -u api -f
 journalctl -u telegram -f
@@ -51,7 +59,7 @@ journalctl -u image_screen -f
 journalctl -u pygame_screen -f
 ```
 
-5) Allows sudo for certain commands
+7) Allows sudo for certain commands
 ```bash
 sudo visudo -f /etc/sudoers.d/waveshare-fbi
 ```
